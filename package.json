@@ -4,6 +4,21 @@
   "description": "Import once to distrust the compromised eMudhra intermediate CAs in Node.js and Electron",
   "license": "MIT",
   "author": "Astrid Gealer",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IAmJSD/kill-emudhra.git"
+  },
+  "homepage": "https://github.com/IAmJSD/kill-emudhra#readme",
+  "bugs": "https://github.com/IAmJSD/kill-emudhra/issues",
+  "keywords": [
+    "tls",
+    "ca",
+    "emudhra",
+    "emsign",
+    "distrust",
+    "electron",
+    "security"
+  ],
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": {
@@ -27,7 +42,8 @@
   },
   "scripts": {
     "build": "tsc",
-    "test": "npm run build && node --test test/*.test.js test/*.test.mjs"
+    "test": "npm run build && node --test test/*.test.js test/*.test.mjs",
+    "prepublishOnly": "npm run build"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
