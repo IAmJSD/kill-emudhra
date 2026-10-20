@@ -1,6 +1,6 @@
 {
   "name": "kill-emudhra",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Import once to distrust the compromised eMudhra intermediate CAs in Node.js and Electron",
   "license": "MIT",
   "author": "Astrid Gealer",
@@ -41,7 +41,7 @@
     "node": ">=16"
   },
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && tsc -p tsconfig.esm.json && node -e \"const fs = require('fs'); fs.renameSync('dist/esm/index.js', 'dist/index.mjs'); fs.renameSync('dist/esm/index.d.ts', 'dist/index.d.mts'); fs.rmSync('dist/esm', { recursive: true })\"",
     "test": "npm run build && node --test test/*.test.js test/*.test.mjs",
     "prepublishOnly": "npm run build"
   },

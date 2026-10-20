@@ -9,7 +9,9 @@ import "kill-emudhra"; // ESM, first line of your entrypoint (Electron: the main
 require("kill-emudhra"); // or CJS
 ```
 
-The ESM entry re-exports the CJS build, so mixing both in one app still patches `tls` only once.
+Both entries are real builds with no `require("electron")` for bundlers to trip on, so esbuild and
+friends bundle it for plain Node as CJS or ESM without extra config. Mixing both in one app (or
+bundling a second copy) still patches `tls` only once.
 
 - **Node:** wraps `tls.checkServerIdentity` and `tls.connect`. That covers `https`, `http2`,
   `fetch`/undici and raw `tls`, including callers that pass their own `checkServerIdentity`.
