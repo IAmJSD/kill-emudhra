@@ -99,6 +99,12 @@ if (firstLoad && process.versions.electron && (process as { type?: string }).typ
         cb(-3);
       }
     });
+  // `session-created` fires for the default session too, when something first uses it. Reading
+  // `session.defaultSession` here would create it in every process, and Chromium warms a spare
+  // renderer for it: a main process that exits soon after (a CLI on the Electron binary) leaves
+  // that renderer starting up with no parent, and on macOS it prints "No rendezvous client,
+  // terminating process (parent died?)" into the terminal. Loaded after ready, the default
+  // session may already exist without having been seen, so it is installed on directly.
   app.on("session-created", install);
-  app.whenReady().then(() => install(session.defaultSession));
+  if (app.isReady()) install(session.defaultSession);
 }
